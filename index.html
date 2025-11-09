@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday!</title>
+<style>
+body {
+  margin:0;
+  background: linear-gradient(135deg, #ffb6c1, #ffe1a8);
+  font-family: 'Comic Sans MS', sans-serif;
+  color:#fff;
+  text-align:center;
+  overflow:hidden;
+}
+h1 {
+  margin-top:30px;
+  font-size:40px;
+  animation:pop 1.2s infinite alternate;
+}
+@keyframes pop {
+  from {transform:scale(1);}
+  to {transform:scale(1.1);}
+}
+#photo {
+  width:300px;
+  height:auto;
+  border-radius:15px;
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+  transition: transform .8s, opacity .8s;
+}
+#text {
+  margin-top:15px;
+  font-size:18px;
+  padding:0 20px;
+  opacity:0;
+  transition:opacity .8s;
+}
+button {
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff6b81;
+  color:#fff;
+  cursor:pointer;
+  font-size:18px;
+  transition:0.3s;
+}
+button:hover {
+  transform:scale(1.1);
+  background:#ff4757;
+}
+.confetti {
+  position: fixed;
+  width:8px;
+  height:8px;
+  background:#fff;
+  opacity:0.8;
+  animation:fall 4s linear infinite;
+  border-radius:50%;
+}
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 Doğum Günün Kutlu Olsun! 🎉</h1>
+
+<img id="photo" src="1.jpg">
+<p id="text"></p>
+
+<button onclick="nextPhoto()">Sonraki 👉</button>
+
+<div style="margin-top:20px;">
+  <button onclick="document.getElementById('audio').play()">▶️ Şarkıyı Başlat</button>
+  <button onclick="document.getElementById('audio').pause()">⏸️ Durdur</button>
+</div>
+
+<audio id="audio" loop>
+  <source src="audio.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let photos = ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg"];
+let messages = [
+  "Jalaato ile tanıştığım gün: hayatıma +1 delilik +100 kahkaha eklendi. 3 yıldır aynı takımdayız!",
+  "Biz var ya… köpek mi kovalamadı, yerlere mi sürünmedik, gece üçlerde neler yaşamadık… rezillik level: legendary. Allah arttırsın 😂",
+  "Ev arkadaşı, roommate, sabah kahvesi partneri: Jalaato, evin enerjisisin.",
+  "Eşek şarkısı çaldığında ikimiz dans moduna giriyoruz. Neden? Çünkü biz normal olmadığımızı kabullendik 😂",
+  "Laoton: yanında kalan, umursayan, hissiyle dostluk kuran. Sen benim laoton’umsun.",
+  "3 yıl, bin anı. İyi ki doğdun Jalaato — gerçek dostluğun tanımı sensin. Hep birlikte daha çok! ❤️"
+];
+
+let i = 0;
+
+function nextPhoto(){
+  i++;
+  if(i > photos.length-1){ i = 0; }
+
+  const img = document.getElementById("photo");
+  const text = document.getElementById("text");
+
+  img.style.opacity = 0;
+  text.style.opacity = 0;
+
+  setTimeout(()=>{
+    img.src = photos[i];
+    text.innerText = messages[i];
+
+    let effects = [
+      "rotateY(360deg)",
+      "rotateX(360deg)",
+      "scale(0.8)",
+      "rotate(5deg)"
+    ];
+    img.style.transform = effects[Math.floor(Math.random()*effects.length)];
+    img.style.opacity = 1;
+    text.style.opacity = 1;
+  },500);
+}
+
+// İlk yazı yüklensin
+document.getElementById("text").innerText = messages[0];
+document.getElementById("text").style.opacity = 1;
+
+// Otomatik geçiş 4 saniye
+setInterval(nextPhoto, 4000);
+
+// Konfeti
+for(let j=0;j<50;j++){
+  let c = document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.animationDelay=Math.random()*5+"s";
+  c.style.background=["#fff","#ffd700","#ff69b4"][Math.floor(Math.random()*3)];
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
